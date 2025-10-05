@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Location\Districts\Tables;
 
+use Dom\Text;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
@@ -19,22 +20,40 @@ class DistrictsTable
     {
         return $table
             ->columns([
-                TextColumn::make('city_id')
-                    ->numeric()
+
+                TextColumn::make('city.state.name')
+                    ->label('Şehir')
+                    ->searchable()
                     ->sortable(),
+
+                TextColumn::make('city.name')
+                    ->label('İlçe')
+                    ->searchable()
+                     ->sortable(),
+
                 TextColumn::make('name')
+                ->label('Mahalle')
+                    ->sortable()
                     ->searchable(),
+
                 IconColumn::make('is_active')
+                    ->label('Durum')
                     ->boolean(),
+
                 TextColumn::make('created_at')
+                    ->label('Oluşturma Tarihi')
                     ->dateTime()
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
+
                 TextColumn::make('updated_at')
+                    ->label('Güncelleme Tarihi')
                     ->dateTime()
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
+
                 TextColumn::make('deleted_at')
+                    ->label('Silinme Tarihi')
                     ->dateTime()
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
@@ -42,6 +61,7 @@ class DistrictsTable
             ->filters([
                 TrashedFilter::make(),
             ])
+            
             ->recordActions([
                 ViewAction::make(),
                 EditAction::make(),

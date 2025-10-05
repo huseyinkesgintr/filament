@@ -52,9 +52,9 @@ class DistrictResource extends Resource
     {
         return [
             'index' => ListDistricts::route('/'),
-            'create' => CreateDistrict::route('/create'),
+            //'create' => CreateDistrict::route('/create'),
             'view' => ViewDistrict::route('/{record}'),
-            'edit' => EditDistrict::route('/{record}/edit'),
+            //'edit' => EditDistrict::route('/{record}/edit'),
         ];
     }
 
